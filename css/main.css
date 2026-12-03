@@ -1,0 +1,188 @@
+:root {
+  --bg: #0d1117;
+  --text: #c9d1d9;
+  --accent: #58a6ff;
+  --border: #30363d;
+  --surface: #161b22;
+  --text-muted: #8b949e;
+  --text-bright: #f0f6fc;
+  --surface-hover: #21262d;
+  --status-online: #3fb950;
+
+  --cat-poem: #d9789c;
+  --cat-essay: #62b7ad;
+  --cat-quote: #db906f;
+  --cat-fragment: #d4ad62;
+  --cat-reflection: #a58bd0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  font-size: 16px;
+  user-select: none;
+  min-height: 100vh;
+  line-height: 25px;
+  color: var(--text);
+  padding: 40px 20px;
+  justify-content: center;
+  -webkit-user-select: none;
+  background-color: var(--bg);
+  font-family:
+    ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+.container {
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  position: relative;
+  animation: fadeIn 3s ease-out forwards;
+}
+
+header {
+  display: flex;
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 5px;
+  padding-bottom: 10px;
+  align-items: baseline;
+  letter-spacing: 0.75px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: var(--text-muted);
+}
+
+.status-dot.online {
+  background-color: var(--status-online);
+}
+
+.status-dot.offline {
+  background-color: var(--text-muted);
+}
+
+main {
+  margin: 0 auto;
+  padding: 25px 0;
+  max-width: 680px;
+}
+
+.meta {
+  display: flex;
+  font-size: 12px;
+  align-items: center;
+  margin: 25px 0 25px;
+  color: var(--text-muted);
+  justify-content: space-between;
+}
+
+.meta-left {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.meta-avatar {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 25%;
+  border: 1px solid var(--border);
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--text-bright);
+}
+
+.hashtags {
+  display: block;
+  font-size: 14px;
+  margin-top: 24px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.post-image,
+.post-video {
+  margin-top: 24px;
+}
+
+.post-image img,
+.post-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.divider {
+  border: none;
+  margin: 0 auto;
+  max-width: 680px;
+  border-top: 1px solid var(--border);
+}
+
+footer {
+  font-size: 12px;
+  margin-top: 25px;
+  padding-top: 25px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.type::before {
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  content: attr(data-category);
+}
+
+.type[data-category="poem"] {
+  color: var(--cat-poem);
+}
+
+.type[data-category="essay"] {
+  color: var(--cat-essay);
+}
+
+.type[data-category="quote"] {
+  color: var(--cat-quote);
+}
+
+.type[data-category="fragment"] {
+  color: var(--cat-fragment);
+}
+
+.type[data-category="reflection"] {
+  color: var(--cat-reflection);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
